@@ -6,7 +6,7 @@ struct BallSpeed {
     y: f32,
 }
 
-const COMP_PADDLE_SPEED: f32 = 190.0;
+const COMP_PADDLE_SPEED: f32 = 170.0;
 const PADDLE_SPEED: f32 = 300.0;
 const PADDLE_WIDTH: f32 = 18.0;
 const PADDLE_HEIGHT: f32 = 70.0;
@@ -33,10 +33,10 @@ async fn main() {
         ball.x += ballv.x * dt;
         ball.y += ballv.y * dt;
 
-        if is_key_down(KeyCode::W) {
+        if is_key_down(KeyCode::Up) {
             player.y -= PADDLE_SPEED * dt;
         }
-        if is_key_down(KeyCode::S) {
+        if is_key_down(KeyCode::Down) {
             player.y += PADDLE_SPEED * dt;
         }
 
@@ -70,7 +70,8 @@ async fn main() {
             ball.y = screen_height()/2.0;
             ballv.x = 200.0;
             ballv.y = 200.0;
-
+            player.y = screen_height()/2.0;
+            computer.y = screen_height()/2.0;
         }
         else if ball.x <= BALL_RADIUS {
             computer_score += 1;
@@ -78,6 +79,8 @@ async fn main() {
             ball.y = screen_height()/2.0;
             ballv.x = 200.0;
             ballv.y = 200.0;
+            player.y = screen_height()/2.0;
+            computer.y = screen_height()/2.0;
         }
 
         draw_rectangle(player.x, player.y, player.w, player.h, BLUE);
